@@ -30,3 +30,5 @@ Thumbs.db
 # Portable Node.js used for local builds (not part of the project)
 node-portable/
 node.zip
+
+*.tsbuildinfo
