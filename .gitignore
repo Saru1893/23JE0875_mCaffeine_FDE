@@ -26,3 +26,7 @@ storage/
 Thumbs.db
 .idea/
 .vscode/
+
+# Portable Node.js used for local builds (not part of the project)
+node-portable/
+node.zip
