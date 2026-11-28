@@ -200,8 +200,8 @@ def update_po(po_id: int, payload: PurchaseOrderUpdate, db: Session = Depends(ge
     for f in ("po_date", "vendor_name", "vendor_address", "document_total"):
         if f in data and data[f] is not None:
             setattr(po, f, data[f])
-    if "line_items" in data and data["line_items"] is not None:
-        _apply_line_items(po, data["line_items"])
+    if "line_items" in data and payload.line_items is not None:
+        _apply_line_items(po, payload.line_items)
     _calc_totals(po)
 
     _add_history(db, po, user, "UPDATED", po.status, po.status)
