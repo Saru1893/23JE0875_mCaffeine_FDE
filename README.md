@@ -1,7 +1,7 @@
 # PEP Brands FDE Technical Assignment — PO Management App
 
 **Admission Number:** 23JE0875
-**Full Name:** _TODO_
+**Full Name:** Sarath Pandranki
 
 **Live Frontend URL:** https://23je0875mcaffeinefde.vercel.app
 **Live Backend URL:** https://pep-po-api-8isb.onrender.com
