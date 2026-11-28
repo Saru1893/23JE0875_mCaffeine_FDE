@@ -28,15 +28,17 @@ export function DashboardPage() {
         <>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
             {[
-              ['Total POs', mine.length],
-              ['Draft', count('DRAFT')],
-              ['Submitted', count('SUBMITTED')],
-              ['Approved', count('APPROVED')],
-              ['Rejected', count('REJECTED')],
-            ].map(([label, n]) => (
-              <Card key={label as string} className="p-4 text-center">
-                <p className="text-2xl font-semibold text-brand-700">{n}</p>
-                <p className="text-xs text-slate-500">{label}</p>
+              ['Total POs', mine.length, 'text-brand-600 bg-brand-50'],
+              ['Draft', count('DRAFT'), 'text-slate-600 bg-slate-100'],
+              ['Submitted', count('SUBMITTED'), 'text-amber-600 bg-amber-50'],
+              ['Approved', count('APPROVED'), 'text-emerald-600 bg-emerald-50'],
+              ['Rejected', count('REJECTED'), 'text-red-600 bg-red-50'],
+            ].map(([label, n, accent]) => (
+              <Card key={label as string} className="overflow-hidden p-0">
+                <div className={`px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wide ${accent}`}>{label}</div>
+                <div className="px-4 py-3">
+                  <p className="text-2xl font-bold text-slate-900">{n}</p>
+                </div>
               </Card>
             ))}
           </div>

@@ -70,12 +70,15 @@ export function PODetailPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <h1 className="text-lg font-semibold">{po.po_number}</h1>
-          <StatusBadge status={po.status} />
-        </div>
-        <div className="flex gap-2">
+      <Card className="relative overflow-hidden p-5">
+        <div className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-brand-500 to-brand-300" />
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <h1 className="text-xl font-bold tracking-tight text-slate-900">{po.po_number}</h1>
+            <StatusBadge status={po.status} />
+            <span className="text-sm text-slate-500">{po.vendor_name}</span>
+          </div>
+          <div className="flex gap-2">
           {canEdit && <Link to={`/pos/${po.id}/edit`}><Button variant="secondary">Edit</Button></Link>}
           {canSubmit && <Button onClick={() => act('submit')} disabled={actionBusy}>Submit for approval</Button>}
           {canDecide && !rejectOpen && (
@@ -84,10 +87,11 @@ export function PODetailPage() {
               <Button variant="danger" onClick={() => setRejectOpen(true)} disabled={actionBusy}>Reject</Button>
             </>
           )}
+          </div>
         </div>
-      </div>
+      </Card>
 
-      {error && <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+      {error && <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700 ring-1 ring-inset ring-red-200">{error}</p>}
 
       {rejectOpen && (
         <Card className="border-red-200 p-4">
