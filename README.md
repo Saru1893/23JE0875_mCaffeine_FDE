@@ -3,8 +3,8 @@
 **Admission Number:** 23JE0875
 **Full Name:** _TODO_
 
-**Live Frontend URL:** _TODO (Vercel)_
-**Live Backend URL:** _TODO (Render)_
+**Live Frontend URL:** https://23je0875mcaffeinefde.vercel.app
+**Live Backend URL:** https://pep-po-api-8isb.onrender.com
 
 ## Test accounts
 
