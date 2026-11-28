@@ -1,0 +1,525 @@
+---PAGE 1---
+PEP Brands FDE Technical Assignment
+PEP Brands | Enterprise Engineering
+Build a small, live internal tool that replaces the inbox-and-spreadsheet Purchase Order (PO) process: login with
+roles, an approval workflow the server enforces, and PDF reading on top. Enterprise Engineering, mCaffeine and
+HYPHEN.
+Item
+Detail
+Duration
+30 hours
+Deadline
+28-11-2026, 10:00 PM IST
+Questions to
+sahil.bhatia@mcaffeine.com, owais.farooqui@mcaffeine.com, akhlesh.dixit@mcaffeine.com,
+kunal.wadhwani@mcaffeine.com
+Format
+Individual
+Cost
+Free tiers only. No credit card needed.
+Expected
+effort
+About 30 focused hours. Deploy early and leave time for testing and the README.
+Sample files
+Four PDFs are attached; see the list in section 5
+How to read this brief. Sections 1–7 are the assignment.
+1. The business problem
+Read this the way a Forward Deployed Engineer would: first understand the people and the pain, then decide
+what to build.
+What is a Purchase Order (PO)?
+PEP Brands runs consumer brands such as mCaffeine and HYPHEN.
+To make products, it buys raw materials, packaging, bottles, labels, cartons and finished goods.
+Every purchase is backed by a Purchase Order (PO), which records:
+what is being bought and from which vendor,
+how many, at what price,
+and the total amount.
+Once a PO is approved, the company must pay for it. If the PO is wrong, the money goes wrong.
+How the work is done today
+OK
+Rate looks wrong
+📧 PO arrives as a
+PDF in email
+⌨️ Ops Executive retypes it
+into a shared spreadsheet
+💬 Sends a screenshot to
+Finance on WhatsApp/email
+Finance replies
+✍️ Executive types
+'Approved' in the sheet
+Brand teams raise POs; the Operations team handles them.
+POs arrive every day as PDF email attachments, in two kinds that look the same to a person:
+Digital PDFs: text can be selected and copied (it has a text layer).
+Scanned PDFs: printed, signed, scanned back in, sometimes tilted, faint or photographed on a phone. To
+a computer, this is just a picture of text.
+For every PO, the executive retypes by hand: PO number, date, vendor, every line item (SKU, description,
+quantity, unit price) and the total.
+
+---PAGE 2---
+What keeps going wrong
+❌ Problem
+What actually happens
+Typing mistakes
+₹1,20,000 becomes ₹12,000 , or quantities get swapped. Nobody checks that qty × price = line
+total, or that lines add up to the PO total. Found weeks later.
+Duplicate POs
+An unsigned copy arrives first, the signed copy later, or a forwarded copy. The sheet doesn't know PO-
+2026-001 exists, so it is entered (and sometimes paid) twice.
+Untrusted
+approvals
+Anyone who can edit the sheet can type "Approved", even the person who created the PO. Audit
+calls this a control gap.
+No record
+"Who approved this, and when?" is buried in WhatsApp, if it exists at all. Rejection reasons are lost.
+Lost files and
+tools
+PDFs sit in personal inboxes. An earlier script ran on one person's laptop and stopped when they were
+away.
+The people involved
+🧑‍💼 Operations Executive (Creator)
+Creates POs. Not technical.
+Wants less typing and mistakes caught early.
+Needs a tool that reads the PDF for them, flags anything wrong, and lets them fix it in seconds.
+💰 Finance Manager (Approver)
+Responsible for the money.
+Wants a clean list of POs waiting for a decision.
+Wants confidence that nothing gets approved without them, and that nobody can get around the
+process.
+🔍 Leadership and Audit
+Not daily users, but rely on the result.
+Need to know who did what, and when, and to trust the numbers.
+Your role
+You are a Forward Deployed Engineer (FDE). An FDE:
+doesn't wait for a perfect specification,
+understands the real business pain,
+makes sensible trade-offs,
+ships a working tool people can actually use,
+and explains it clearly to engineers and non-technical users.
+Build a small internal web app that replaces the inbox-and-spreadsheet process.
+It must be live on the internet, and you must understand every part well enough to defend your decisions.
+⚠️ We are not expecting a large product. A small tool that reliably solves the main pain, and that you fully
+understand, beats a big app with half-working features you can't explain.
+
+---PAGE 3---
+What success looks like
+Problem found
+All good
+Approve
+Reject + reason
+🧑‍💼 Creator uploads a PO PDF
+🤖 Tool reads it in seconds
+(digital PDFs)
+✅ Checks
+• totals add up?
+• duplicate PO?
+⚠️ Field highlighted,
+creator fixes it
+📤 Creator submits
+💰 Finance Manager decides
+(can't be the creator)
+✅ APPROVED
+❌ REJECTED
+📜 Recorded: who + when
+📁 Original PDF stored safely
+The creator sees the PO number, vendor, line items and totals already filled in.
+Scans are recognised as unreadable, and the creator enters the details by hand. (Reading them with OCR is
+an optional challenge; see section 5.)
+Wrong totals are highlighted; duplicate POs are stopped.
+The Finance Manager approves, or rejects with a clear reason.
+🔒 Nobody can approve their own PO, not even by calling the API directly.
+📜 Every action is recorded with who and when, and the original PDF is stored safely.
+The sections below each address one piece of this picture.
+The pain
+What your tool does about it
+Part
+Retyping POs, typing mistakes
+Reads digital PDFs automatically, checks the numbers, and lets the
+user correct them
+Part 1
+Duplicate POs, totals that don't add up
+Catches them before a PO goes for approval
+Part 1
+Anyone can approve, even their own PO
+Login, clear roles, and approval rules enforced by the system
+Core
+A
+No record of who approved what, or why
+An action history on every PO
+Core
+A
+Lost files, tools that only run on
+someone's laptop
+A properly hosted app with safe file storage and errors that can be
+diagnosed
+Core
+B
+
+---PAGE 4---
+Example PO and expected output
+                              PEP BRANDS
+                           PURCHASE ORDER
+ -------------------------------------------------------------------------
+  PO Number : PO-2026-001                         PO Date : 15-11-2026
+  Vendor    : ABC Industries
+              Plot 14, Industrial Area, Pune
+ -------------------------------------------------------------------------
+  SKU      Description               Qty      Unit Price        Amount
+  MC-001   Body Wash 200ml           500       ₹120.00      ₹60,000.00
+  MC-014   Coffee Face Scrub 100g    300        ₹95.00      ₹28,500.00
+  HY-203   Sunscreen SPF50 50ml      200       ₹180.00      ₹36,000.00
+ -------------------------------------------------------------------------
+                                          PO TOTAL :     ₹1,24,500.00
+  Authorised Signatory: ______________
+Store dates as ISO ( YYYY-MM-DD ) and show them as DD-MM-YYYY . Store money as a decimal or integer paise, never
+as a float.
+{
+  "po_number": "PO-2026-001",
+  "po_date": "2026-11-15",
+  "vendor_name": "ABC Industries",
+  "line_items": [
+    { "sku": "MC-001", "description": "Body Wash 200ml", "quantity": 500, "unit_price": 120.00, "line_to
+    { "sku": "MC-014", "description": "Coffee Face Scrub 100g", "quantity": 300, "unit_price": 95.00, "l
+    { "sku": "HY-203", "description": "Sunscreen SPF50 50ml", "quantity": 200, "unit_price": 180.00, "li
+  ],
+  "document_total": 124500.00,
+  "calculated_total": 124500.00,
+  "totals_match": true,
+  "extraction_method": "text_layer"
+}
+If the same PO arrives with a printed total of ₹1,42,500.00 while the lines still add up to ₹1,24,500, a person
+copying numbers would miss it. Your tool must flag it.
+2. Scope and marks
+Build the compulsory Core first, then add PDF reading level by level. A complete Core with no PDF reading can
+still score 85 out of 100.
+Part
+What it covers
+Status
+Marks
+Core A
+Login, roles, approval workflow, action history (section 3)
+Compulsory
+25
+Core B
+Public deployment, hosted database, file storage, health check, errors,
+secrets (section 4)
+Compulsory
+20
+Part 1
+PDF reading in two levels (section 5)
+Attempt; each level scores
+on its own
+15
+README
+Section 6
+Compulsory
+5
+AI
+transcript
+How you broke the problem down, checked the AI and fixed its
+mistakes
+Compulsory
+5
+Interview
+Document processing and OCR concepts (10), access control (10),
+explaining your code and a small live change (10)
+Shortlisted candidates
+30
+Total
+100
+Mark split inside each part.
+
+---PAGE 5---
+Core A (25)
+Core B (20)
+Part 1 (15)
+Login and password hashing
+4
+Public URL + hosted database
+6
+L1: digital PDF → header, total, checks,
+review form
+8
+Server-side role and own-data
+checks
+9
+PDFs in object storage
+4
+L2: line items from digital PDFs
+7
+Status flow and approve/reject
+rules
+8
+Health check, friendly errors,
+logs
+4
+Action history
+4
+Secrets in env vars +
+.env.example
+2
+Request journey in README
+4
+No time for Part 1? Seed 4–6 realistic sample POs (several line items each, split across both creators) with a
+script, or add a simple "Create PO" form. Attach any PDF to each seeded PO so file storage can still be shown.
+Say in the README that you used sample data and what it contains. You will still be asked in the interview how
+you would have built PDF reading.
+3. Core A: login, roles and approvals (compulsory)
+The server, not the UI, must guarantee that only the right person makes each decision and that every decision is
+recorded. Hiding a button is not enough: every rule must hold even when someone calls your API directly with a
+tool like curl or Postman.
+Login. Email or username plus password. Hash passwords with bcrypt or argon2. A hosted auth service
+(Supabase Auth, NextAuth, Clerk) is fine, but the authorization rules below are still yours to write.
+Roles and test users. Create these four users and list their logins in the README:
+User
+Role
+Why it exists
+creator1
+Creator
+Raises POs
+creator2
+Creator
+Tests that creators can't see each other's POs
+approver1
+Approver
+Decides POs
+lead1
+Creator + Approver
+Tests that nobody can approve their own PO
+Status flow. Each PO has exactly one status.
+                 submit                  approve
+   DRAFT  ─────────────────▶  SUBMITTED ─────────▶  APPROVED   (final)
+                                  │
+                                  │ reject (reason required)
+                                  ▼
+                              REJECTED
+                                  │
+                                  │ creator edits and submits again
+                                  └──────────────────▶  SUBMITTED
+From
+Action
+By
+To
+DRAFT
+Submit
+The PO's creator
+SUBMITTED
+SUBMITTED
+Approve
+An Approver who did not create the PO
+APPROVED
+SUBMITTED
+Reject, with a reason
+An Approver who did not create the PO
+REJECTED
+REJECTED
+Edit and resubmit
+The PO's creator
+SUBMITTED
+Every submit, approve, reject and resubmit writes one entry to the action history. A creator can edit a PO only
+while it is DRAFT or REJECTED. A SUBMITTED or APPROVED PO is locked. After a rejection, the creator fixes the
+same PO and submits it again; they do not upload a new one. APPROVED is final.
+Rules the server must enforce.
+
+---PAGE 6---
+1. A request with no valid login is refused (401).
+2. Only Approvers can approve or reject (403 for anyone else).
+3. Nobody can approve or reject a PO they created, whatever their roles.
+4. A Creator can list, open, edit and submit only their own POs, and can edit only while the PO is DRAFT or
+REJECTED. Opening someone else's PO by ID must fail with 403 or 404. Either is fine; say which you chose and
+why.
+5. Only a SUBMITTED PO can be approved or rejected. A second approve on the same PO is refused (409 or
+400).
+6. A rejection must include a non-empty reason.
+7. Approvers see SUBMITTED POs from all creators; they do not edit PO contents.
+Action history. For each submit, approve and reject, store who, what, the server time and any remark. Show it
+on the PO page. Entries are append-only: no edit or delete in the API or UI.
+Good to have (not required): make the approve step atomic, so two clicks at once can't both succeed. A
+conditional update such as UPDATE ... WHERE id = ? AND status = 'SUBMITTED' is enough.
+4. Core B: a tool the business can depend on (compulsory)
+The app must run at a public URL with its data in a hosted database, so it keeps working when you are away.
+Deploy a "hello world" in the first 3 hours; most deployment problems are configuration, and they are easier to
+fix while the app is tiny.
+Requirement
+Details
+Public deployment
+Any free host (for example Render, Vercel or Hugging Face Spaces). Avoid hosts that only offer a
+trial credit, because your app must stay up until we have reviewed it.
+Hosted database
+SQL or NoSQL (Neon, Supabase, MongoDB Atlas, Firebase). No local files or in-memory data. PO
+number has a unique constraint in the database itself.
+PDFs in object
+storage
+Supabase Storage, Cloudflare R2, S3 or similar, not the server's disk. The original PDF opens again
+from the PO page. A private bucket with signed links is a bonus.
+/health endpoint
+Returns OK only when the app is up and can reach the database. Returns an error status when the
+database is unreachable.
+Friendly errors,
+useful logs
+Users never see a stack trace. Errors are logged with a timestamp and message that appear in your
+host's log viewer.
+Secrets
+No keys or passwords in the code or git history. Env vars, plus a .env.example with names only.
+Request journey (in the README). Describe what happens from the user clicking "Upload" to the response
+coming back: browser → backend → storage → database → response. Include a simple architecture diagram
+(ASCII, Mermaid or a photo of a sketch).
+Interview scenario to prepare for. On Monday the Finance Manager says the Approve button is failing and 12
+POs need clearing by noon. Walk us through how you would find the cause using your health check, logs and
+config.
+5. Part 1: reading and checking POs (attempt in levels)
+The executive's job should change from typing to reviewing. Build the levels in order; stop wherever time runs
+out and say so in the README.
+Level
+What it does
+Required output
+L1
+Upload one digital PDF (max 5 MB), read the
+text layer, fill a review form
+PO number, date, vendor, PO total; all checks below; editable
+form; extraction method saved and shown
+L2
+Pull line items from digital PDFs
+SKU, description, quantity, unit price, line total for every row, in an
+editable table
+
+---PAGE 7---
+Scanned POs are out of scope. You do not need to read scanned PDFs. If an uploaded PDF has no usable text
+(a scan, or a text layer that is garbled), tell the user clearly that it can't be read automatically and let them fill in
+the form by hand. Don't fill the form with garbage.
+Optional: OCR challenge ( sample_4_garbled.pdf ). In real life, many POs are scans: pictures of paper with no
+usable text inside. The next step for this tool is OCR (Optical Character Recognition), which reads the text out
+of the page image so it can go through the same parser and checks as a digital PDF.
+Sample 4 is the OCR challenge. It looks normal on screen, but its text layer is garbage, so only OCR can read
+it.
+It also uses a different PO template from samples 1–3: a boxed header grid, "Purchase Order No." and
+"Order Date" labels, an extra "Sr." column, amounts in Rs. , and a "Grand Total" line. Your parser has to cope
+with that too.
+This is optional and earns no screening marks. Skipping it costs you nothing: just show the "can't be read
+automatically" message. If you attempt it, the extracted PO must still go through every check in this section,
+and a working attempt counts in your favour in the interview.
+Either way, be ready to discuss OCR in the interview: how you'd decide a PDF needs OCR, what mistakes
+OCR makes, and how your checks would catch them.
+Sample files attached. Test with all four, and with POs you make yourself:
+File
+What it tests
+sample_1_digital.pdf
+A clean digital PO with several line items (L1, L2)
+sample_2_mismatch.pdf
+Lines add up to ₹1,24,500 but the printed total is ₹1,42,500 (PO maths check)
+sample_3_resent.pdf
+A re-sent copy of sample 1 with the same PO number (duplicate check)
+sample_4_garbled.pdf
+A different PO template whose text layer is garbled. Recognised as unreadable with manual
+entry, or read with OCR if you take the optional challenge
+The extracted PO is created as a DRAFT and enters the same flow as section 3.
+Fields.
+Part
+Field
+Example
+Header
+PO number
+PO-2026-001
+Header
+PO date
+15-11-2026 (stored as 2026-11-15)
+Header
+Vendor name
+ABC Industries
+Line item
+SKU, description
+MC-001, Body Wash 200ml
+Line item
+Quantity, unit price, line total
+500, ₹120.00, ₹60,000.00
+Footer
+PO total
+₹1,24,500.00
+Checks (run on the server, block submit until fixed).
+1. Required fields: PO number, date, vendor and total are present.
+2. Valid numbers: quantity and unit price are positive. Parse ₹1,24,500.00 , Rs. 124500 , INR 1,24,500 and
+124,500 to the same value.
+3. Line maths: quantity × unit price = line total, within ₹1.
+4. PO maths: sum of line totals = PO total, within ₹1. If a PO has no line items, show "Line items not checked"
+instead of passing silently.
+5. No duplicates: a PO number that already exists (any status, any creator) is rejected by the database's unique
+constraint. The message says the number already exists, without showing whose PO it is or its contents.
+Failed fields are highlighted in the form, and the user can correct any value before submitting. The checks run
+again on submit, whatever the browser sent.
+Messiness to expect. Handle what you can and list the rest in the README:
+Dates as 15-11-2026 , 15/11/2026 , 15.11.2026 or 15 Nov 2026 . Assume day-month-year.
+
+---PAGE 8---
+Labels vary: "PO Number", "Order No.", "P.O. #".
+Descriptions that wrap onto a second line.
+Some "digital" PDFs have a garbled text layer. Check whether the text makes sense, not only how much there
+is.
+6. What to submit
+Submit four things by the deadline. Commits after the deadline are not counted.
+1. GitHub repo. New and public, named <AdmissionNumber>_mCaffeine_FDE (for example
+22JE0456_mCaffeine_FDE ). Commit as you go; one large final commit tells us little. No secrets anywhere in the
+history.
+2. Live URL and the four test logins from section 3.
+3. AI transcript. AI use is not penalised, however much you use it. Build the project in one AI chat or session,
+and submit the full conversation in two forms:
+a share link to the chat, if your tool supports one, and
+an unedited export in /ai-session/ in your repo (Claude Code: /export ; Cursor: export chat; otherwise
+paste the whole conversation into a Markdown file).
+Start a new session only if your tool hits a usage or context limit. In that case, include every session and add
+one line explaining why. Mention inline autocomplete if you used it. If you used no AI, say so. We read the
+transcript to see how you broke the problem down, checked the AI's output and fixed its mistakes, and we
+may ask about specific prompts in the interview.
+4. README, about two pages, with:
+Admission number and full name at the top
+Live URL and test logins
+Which Part 1 levels work, or what sample data you used and how it is loaded
+How to run locally
+Architecture diagram and the request journey (section 4)
+How you tell a readable PDF from an unreadable one. If you took the optional OCR challenge, how it
+works and where it fails; if not, how you would add OCR (a few lines)
+Your 401/403/404 choices and where each permission check lives in the code
+Key decisions and libraries; any starter template you used
+Known limitations and what you would do next
+A demo video of up to 3 minutes is optional and not scored. It helps if something breaks on our side.
+7. FAQ and free-tier gotchas
+Question
+Answer
+Any stack?
+Yes. No stack scores higher. We judge whether it works and whether you can explain it.
+Templates,
+boilerplate, UI
+libraries?
+Allowed. Name them in the README.
+Auth service instead
+of my own login?
+Allowed. The authorization rules in section 3 are still yours, and you must show where they live.
+AI model to read
+PDFs?
+Allowed within free limits. Use the text layer first, and run every check on the AI's output: models
+can invent plausible numbers. Be ready to discuss sending supplier documents to a third party.
+Automated tests?
+Not required. A few tests on the checks or permission rules are a plus.
+How good must the
+UI look?
+Not scored. It must be clear enough to use without instructions.
+
+---PAGE 9---
+Question
+Answer
+A provider asked for
+my card
+Pick another. Everything here works without a card.
+Can't finish?
+Make sure Core A and Core B are live, then be honest in the README about what is missing.
+Something in the
+brief is unclear
+Email sahil.bhatia@mcaffeine.com, owais.farooqui@mcaffeine.com, akhlesh.dixit@mcaffeine.com,
+kunal.wadhwani@mcaffeine.com. If you can't wait, make a sensible assumption, write it in the
+README, and carry on.
+Working with a
+friend?
+No. Individual work only; substantially similar submissions are disqualified.
+Free-tier gotchas.
+Render free tier sleeps when idle (first request can take 30–60 s), wipes local files on restart, and has 512 MB
+of RAM.
+Supabase free projects pause after about a week without activity. Keep yours active until you hear back,
+or note in the README how to resume it.
+Neon suspends compute when idle; the first query after a pause is slower but works.

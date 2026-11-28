@@ -1,0 +1,35 @@
+---PAGE 1---
+PEP BRANDS PVT. LTD.
+4th Floor, Andheri East, Mumbai 400069  |  GSTIN 27AAKCP1234F1Z5
+PURCHASE ORDER
+P.O. # : PO-2026-003
+PO Date : 20.11.2026
+Vendor    : XYZ Cosmetics LLP
+Unit 3, MIDC Taloja,
+Navi Mumbai 410208
+Delivery : Bhiwandi Warehouse
+Payment  : 45 days
+SKU
+Description
+Qty
+Unit Price
+Amount
+MC-001
+Body Wash 200ml
+500
+INR 120.00
+INR 60,000.00
+MC-014
+Coffee Face Scrub 100g
+300
+INR 95.00
+INR 28,500.00
+HY-203
+Sunscreen SPF50 50ml
+200
+INR 180.00
+INR 36,000.00
+PO TOTAL :
+INR 1,42,500.00
+Terms: Prices are inclusive of freight. Quote PO number on all invoices.
+Authorised Signatory: ______________________

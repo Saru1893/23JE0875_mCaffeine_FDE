@@ -1,0 +1,46 @@
+---PAGE 1---
+PEP BRANDS PVT. LTD.
+4th Floor, Andheri East, Mumbai 400069  |  GSTIN 27AAKCP1234F1Z5
+PURCHASE ORDER
+PO Number : PO-2026-001
+PO Date : 15-11-2026
+Vendor    : ABC Industries
+Plot 14, Industrial Area,
+Bhosari, Pune 411026
+Delivery : Bhiwandi Warehouse
+Payment  : 45 days
+SKU
+Description
+Qty
+Unit Price
+Amount
+MC-001
+Body Wash 200ml
+500
+₹120.00
+₹60,000.00
+MC-014
+Coffee Face Scrub 100g
+300
+₹95.00
+₹28,500.00
+HY-203
+Sunscreen SPF50 50ml
+200
+₹180.00
+₹36,000.00
+MC-027
+Coffee Body Scrub with Arabica Extract
+150
+₹210.00
+₹31,500.00
+and Walnut Shell 250g
+HY-118
+Vitamin C Face Serum 30ml
+400
+₹245.50
+₹98,200.00
+PO TOTAL :
+₹2,54,200.00
+Terms: Prices are inclusive of freight. Quote PO number on all invoices.
+Authorised Signatory: ______________________
